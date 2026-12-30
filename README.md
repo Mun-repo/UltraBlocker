@@ -21,4 +21,4 @@ Les listes de filtres, elles, se mettent à jour seules au lancement de Chrome e
 
 ## Crédits
 - `content/twitch-vaft.js` : [TwitchAdSolutions](https://github.com/ryanbr/TwitchAdSolutions), licence MIT (voir `content/twitch-vaft.LICENSE`).
-- Listes : EasyList, EasyPrivacy, Liste FR, uBlock filters, Fanboy Annoyance.
+- Listes : EasyList, EasyPrivacy, Liste FR, uBlock filters, Fanboy Annoyance, HaGeZi Pro++.
