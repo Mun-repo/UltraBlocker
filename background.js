@@ -16,7 +16,8 @@ async function addRules(rules) {
 }
 
 async function refresh() {
-  const texts = await Promise.all(LISTS.map(async url => {
+  const urls = [...LISTS, chrome.runtime.getURL('lib/mes-regles.txt')];
+  const texts = await Promise.all(urls.map(async url => {
     const r = await fetch(url, { cache: 'no-cache' });
     if (!r.ok) throw new Error(url + ' : ' + r.status);
     return r.text();

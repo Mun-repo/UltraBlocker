@@ -1,0 +1,4 @@
+! Règles personnelles (syntaxe Adblock Plus). Augmenter "version" dans manifest.json après modification.
+! Scripts publicitaires par leur nom (ce sont aussi les deux faux scripts d'adblock.turtlecute.org).
+/pagead.js$script
+/widget/ads.js$script
