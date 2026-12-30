@@ -1,31 +1,76 @@
-<img src="icons/icon128.png" width="96" alt="">
+<img src="icons/icon128.png" width="96" alt="Logo Ultra Blocker">
 
-# Ultra Blocker (usage personnel)
+# Ultra Blocker
+
+Bloqueur de publicités, de traqueurs et de pop-ups pour Chrome (version 121 ou plus) et les navigateurs basés sur Chromium. Projet personnel, sans collecte de données.
+
+**[Télécharger la dernière version (zip)](https://github.com/Mun-repo/UltraBlocker/archive/refs/heads/main.zip)**
 
 ## Installation
-1. `git clone` ce dépôt dans un dossier que tu gardes .
-2. Chrome : `chrome://extensions` > activer **Mode développeur** > **Charger l'extension non empaquetée** > choisir le dossier.
-3. Désactiver les autres bloqueurs (deux bloqueurs Twitch en même temps se gênent).
 
-4. Dans les **Détails** de l'extension, activer **Autoriser les scripts utilisateur** (anti-détection fiable).
+1. Dézipper dans un dossier à conserver : Chrome lit l'extension depuis ce dossier.
+2. Ouvrir `chrome://extensions` et activer le **Mode développeur**.
+3. Cliquer sur **Charger l'extension non empaquetée** et choisir le dossier qui contient `manifest.json`.
+4. Dans les **Détails** de l'extension, activer **Autoriser les scripts utilisateur** (nécessaire pour un anti-détection fiable).
+5. Désactiver les autres bloqueurs, puis attendre une à deux minutes que les listes se chargent.
 
-## Mise à jour automatique (Windows, nécessite git et un dépôt cloné)
-Clic droit sur `outils/installer-maj-auto.ps1` > **Exécuter avec PowerShell**, ou :
+Le Chrome Web Store n'est pas utilisé.
 
-    powershell -ExecutionPolicy Bypass -File outils\installer-maj-auto.ps1
+## Mise à jour
 
-L'extension se recharge quand le numéro `version` de `manifest.json` change : l'augmenter à chaque mise à jour.
-Les listes de filtres, elles, se mettent à jour seules au lancement de Chrome et toutes les 12 h.
+Les **listes de filtres** se mettent à jour au lancement de Chrome et toutes les 12 h.
 
-## Outils
-- **Masquer un élément** : cliquer sur ce qui gêne ; Échap annule. **Réafficher** efface les choix du site.
-- **Diagnostic** (copie un rapport) : à envoyer quand quelque chose ne marche pas.
-- Tests du compilateur : `node --test outils/test.mjs`
+L'**extension** ne se met à jour toute seule que si le dossier vient de git (Windows) :
+
+```powershell
+git clone https://github.com/Mun-repo/UltraBlocker.git $HOME\Documents\UltraBlocker
+powershell -ExecutionPolicy Bypass -File $HOME\Documents\UltraBlocker\outils\installer-maj-auto.ps1
+```
+
+Le script crée une tâche planifiée qui exécute `git pull` à l'ouverture de session et toutes les heures. L'extension se recharge dans les 5 minutes quand le numéro `version` de `manifest.json` change.
+
+Cette mise à jour automatique installe tout ce qui est publié sur ce dépôt, dans une extension qui a accès à tous les sites visités : ne l'activer que si l'on fait confiance à son auteur.
+
+À la main : `git pull`, puis le bouton ↻ dans `chrome://extensions`. Avec le zip : remplacer le contenu du dossier, puis ↻.
+
+## Fonctions
+
+- Blocage réseau, y compris de pages entières listées comme indésirables ou dangereuses.
+- Masquage des emplacements publicitaires et scripts anti-détection.
+- Traitement spécifique pour YouTube et Twitch.
+- Fermeture des onglets pop-up publicitaires.
+- Suppression de paramètres de pistage dans les liens.
+- Compteur des requêtes bloquées sur l'icône.
+
+## Utilisation
+
+| Bouton | Effet |
+|---|---|
+| Interrupteur | Met le site en pause (les scripts YouTube et Twitch restent actifs). |
+| Actualiser les listes | Télécharge les listes immédiatement. |
+| Masquer un élément | Cliquer sur ce qui gêne ; Échap annule. |
+| Réafficher | Efface les éléments masqués à la main sur le site. |
+| Diagnostic | Copie un rapport à joindre pour signaler un problème. |
+
+## En cas de problème
+
+- **Un site est cassé** : le mettre en pause, puis recharger la page.
+- **Des pubs passent** : vérifier la version, les scripts utilisateur et la date des listes, puis envoyer le diagnostic avec l'adresse de la page.
 
 ## Limites
-- Twitch injecte ses pubs dans le flux : le contournement peut casser ou passer en basse qualité pendant une pub.
-- Chrome (Manifest V3) limite le nombre de règles ; les syntaxes avancées des listes sont ignorées.
+
+- Aucun blocage n'est garanti. Sur Twitch, les pubs sont insérées dans le flux : elles peuvent passer, ou la qualité peut baisser pendant une coupure.
+- Chrome (Manifest V3) limite le nombre et la forme des règles ; certaines règles des listes sont ignorées.
+- La fermeture des pop-ups et le blocage sur Twitch et YouTube n'ont pas été vérifiés en conditions réelles.
+
+## Développement
+
+- Tests du compilateur : `node --test outils/test.mjs`
+- Règles personnelles : `lib/mes-regles.txt`
+- Augmenter `version` dans `manifest.json` à chaque changement.
 
 ## Crédits
+
 - `content/twitch-vaft.js` : [TwitchAdSolutions](https://github.com/ryanbr/TwitchAdSolutions), licence MIT (voir `content/twitch-vaft.LICENSE`).
-- Listes : EasyList, EasyPrivacy, Liste FR, uBlock filters, Fanboy Annoyance, HaGeZi Pro++. Scriptlets : écrits pour ce projet.
+- Listes : EasyList, EasyPrivacy, Liste FR, uBlock filters, Fanboy Annoyance, HaGeZi Pro++.
+- Le reste des scripts anti-détection a été écrit pour ce projet.
