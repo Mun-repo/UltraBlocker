@@ -29,3 +29,4 @@ nav { display:flex; justify-content:space-between; padding:12px 20px 0; }
 nav button { border:0; background:none; color:var(--mute); font:11.5px inherit; font-family:inherit; cursor:pointer; }
 nav button:hover { color:#fff; }
 nav button:disabled { opacity:.35; cursor:default; }
+nav button { white-space:nowrap; }

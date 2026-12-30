@@ -18,8 +18,8 @@ L'extension se recharge quand le numéro `version` de `manifest.json` change : l
 Les listes de filtres, elles, se mettent à jour seules au lancement de Chrome et toutes les 12 h.
 
 ## Outils
-- **Masquer un élément** : cliquer sur ce qui gêne ; Échap annule. **Tout réafficher** efface les choix du site.
-- **Copier le diagnostic** : à envoyer quand quelque chose ne marche pas.
+- **Masquer un élément** : cliquer sur ce qui gêne ; Échap annule. **Réafficher** efface les choix du site.
+- **Diagnostic** (copie un rapport) : à envoyer quand quelque chose ne marche pas.
 - Tests du compilateur : `node --test outils/test.mjs`
 
 ## Limites
