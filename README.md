@@ -4,17 +4,18 @@
 
 Bloqueur de publicités, de traqueurs et de pop-ups pour Chrome (version 121 ou plus) et les navigateurs basés sur Chromium. Projet personnel, sans collecte de données.
 
-**[Télécharger la dernière version (zip)](https://github.com/Mun-repo/UltraBlocker/archive/refs/heads/main.zip)**
+## Tuto rapide (2 minutes)
 
-## Installation
+1. **Télécharger** : [cliquer ici](https://github.com/Mun-repo/UltraBlocker/archive/refs/heads/main.zip).
+2. **Dézipper** : clic droit sur le fichier > **Extraire tout**. Garder ce dossier, ne pas le supprimer ensuite.
+3. **Ouvrir Chrome** et taper `chrome://extensions` dans la barre d'adresse.
+4. En haut à droite, activer **Mode développeur**.
+5. Cliquer sur **Charger l'extension non empaquetée** et choisir le dossier qui contient le fichier `manifest.json`.
+6. Sur Ultra Blocker, cliquer sur **Détails** et activer **Autoriser les scripts utilisateur**.
 
-1. Dézipper dans un dossier à conserver : Chrome lit l'extension depuis ce dossier.
-2. Ouvrir `chrome://extensions` et activer le **Mode développeur**.
-3. Cliquer sur **Charger l'extension non empaquetée** et choisir le dossier qui contient `manifest.json`.
-4. Dans les **Détails** de l'extension, activer **Autoriser les scripts utilisateur** (nécessaire pour un anti-détection fiable).
-5. Désactiver les autres bloqueurs, puis attendre une à deux minutes que les listes se chargent.
+C'est fini. Désactiver les autres bloqueurs, puis attendre une à deux minutes avant de tester.
 
-Le Chrome Web Store n'est pas utilisé.
+*Fonctionne avec Chrome 121 ou plus et les navigateurs basés sur Chromium. Projet personnel, sans collecte de données.*
 
 ## Mise à jour
 
