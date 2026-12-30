@@ -1,0 +1,26 @@
+:root { color-scheme: dark; --bg:#0b0d17; --card:#14172a; --line:#252a45; --text:#eef0ff; --mute:#8b90b3; --grad:linear-gradient(135deg,#a855f7,#6366f1 55%,#22d3ee); }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { width:320px; padding:16px; font:13px/1.4 "Segoe UI Variable",system-ui,sans-serif; color:var(--text);
+  background:radial-gradient(120% 60% at 50% 0,#1d1b45 0,var(--bg) 70%) var(--bg); }
+header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+header img { width:42px; height:42px; }
+h1 { font-size:18px; letter-spacing:-.02em; }
+h1 span { background:var(--grad); -webkit-background-clip:text; color:transparent; }
+small, header p, footer { color:var(--mute); font-size:11px; }
+section { margin-bottom:10px; }
+.hero { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px; background:var(--card); border:1px solid var(--line); border-radius:14px; }
+.hero strong { display:block; font-size:14px; }
+.hero small { display:block; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.switch { flex:none; width:52px; height:28px; border:0; border-radius:99px; background:#343955; cursor:pointer; position:relative; transition:.2s; }
+.switch i { position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:.2s; }
+.switch[aria-checked="true"] { background:var(--grad); box-shadow:0 0 18px #6366f188; }
+.switch[aria-checked="true"] i { left:27px; }
+.switch:disabled { opacity:.4; cursor:default; }
+.stats { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.stats div { padding:10px 4px; text-align:center; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+.stats b { display:block; font-size:17px; font-variant-numeric:tabular-nums; }
+.primary { width:100%; padding:11px; border:0; border-radius:12px; font:600 13px inherit; font-family:inherit; color:#fff; background:var(--grad); cursor:pointer; }
+.primary:hover { filter:brightness(1.12); }
+.primary:disabled { opacity:.6; cursor:wait; }
+button:focus-visible { outline:2px solid #22d3ee; outline-offset:2px; }
+footer { margin-top:10px; text-align:center; }

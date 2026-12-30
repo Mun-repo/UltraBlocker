@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header>
+    <img src="../icons/icon128.png" alt="">
+    <div><h1>Ultra <span>Blocker</span></h1><p id="version"></p></div>
+  </header>
+  <section class="hero">
+    <div>
+      <strong id="state">Chargement…</strong>
+      <small id="host"></small>
+    </div>
+    <button id="toggle" class="switch" role="switch" aria-checked="true" aria-label="Protection sur ce site"><i></i></button>
+  </section>
+  <section class="stats">
+    <div><b id="domains">–</b><small>domaines</small></div>
+    <div><b id="rules">–</b><small>règles</small></div>
+  </section>
+  <button id="update" class="primary">Mettre à jour les listes</button>
+  <footer id="date"></footer>
+  <script src="popup.js"></script>
+</body></html>
