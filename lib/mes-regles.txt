@@ -2,3 +2,14 @@
 ! Scripts publicitaires par leur nom (ce sont aussi les deux faux scripts d'adblock.turtlecute.org).
 /pagead.js$script
 /widget/ads.js$script
+! Pistage dans les liens.
+$removeparam=utm_source
+$removeparam=utm_medium
+$removeparam=utm_campaign
+$removeparam=utm_term
+$removeparam=utm_content
+$removeparam=fbclid
+$removeparam=gclid
+$removeparam=msclkid
+$removeparam=mc_eid
+$removeparam=igshid

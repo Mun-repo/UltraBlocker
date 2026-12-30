@@ -1,22 +1,19 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
 <body>
-  <header>
-    <img src="../icons/icon128.png" alt="">
-    <div><h1>Ultra <span>Blocker</span></h1><p id="version"></p></div>
-  </header>
+  <header><img src="../icons/icon48.png" alt=""><h1>Ultra Blocker</h1><span id="version"></span></header>
   <section class="hero">
-    <div>
-      <strong id="state">Chargement…</strong>
-      <small id="host"></small>
-    </div>
+    <div><strong id="state">Chargement</strong><p id="host"></p></div>
     <button id="toggle" class="switch" role="switch" aria-checked="true" aria-label="Protection sur ce site"><i></i></button>
   </section>
-  <section class="stats">
-    <div><b id="domains">–</b><small>domaines</small></div>
-    <div><b id="rules">–</b><small>règles</small></div>
-  </section>
-  <button id="update" class="primary">Mettre à jour les listes</button>
+  <dl>
+    <div><dt>Domaines bloqués</dt><dd id="domains">–</dd></div>
+    <div><dt>Règles réseau</dt><dd id="rules">–</dd></div>
+    <div><dt>Scripts anti-détection</dt><dd id="scriptlets">–</dd></div>
+    <div><dt>Domaines pop-up</dt><dd id="popups">–</dd></div>
+  </dl>
+  <p id="hint" hidden>Pour un anti-détection fiable : chrome://extensions, « Détails » d'Ultra Blocker, activez « Autoriser les scripts utilisateur ».</p>
+  <button id="update" class="action">Actualiser les listes</button>
   <footer id="date"></footer>
   <script src="popup.js"></script>
 </body></html>

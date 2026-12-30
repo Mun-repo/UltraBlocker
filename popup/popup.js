@@ -8,7 +8,7 @@ async function draw() {
   const on = !paused.includes(host);
 
   $('version').textContent = 'v' + chrome.runtime.getManifest().version;
-  $('state').textContent = !host ? 'Page non concernée' : on ? 'Protection active' : 'En pause';
+  $('state').textContent = !host ? 'Inactif ici' : on ? 'Protégé' : 'En pause';
   $('host').textContent = host ? host + (on ? '' : ' (scripts YouTube/Twitch actifs)') : '';
   $('toggle').disabled = !host;
   $('toggle').setAttribute('aria-checked', String(!!host && on));
@@ -16,14 +16,18 @@ async function draw() {
 
   $('domains').textContent = num(stats?.domains);
   $('rules').textContent = num(stats?.applied);
+  $('scriptlets').textContent = num(stats?.scriptlets);
+  $('popups').textContent = num(stats?.popups);
+  $('hint').hidden = await chrome.userScripts.getScripts().then(() => true, () => false);
   $('date').textContent = error ? 'Erreur : ' + error
     : stats ? 'Listes du ' + new Date(stats.date).toLocaleString('fr-FR') : 'Téléchargement des listes…';
 }
 
 $('update').onclick = async () => {
-  $('update').disabled = true; $('update').textContent = 'Mise à jour…';
+  $('update').disabled = true; $('update').textContent = 'Actualisation…';
   await chrome.runtime.sendMessage({ type: 'update' });
-  $('update').disabled = false; $('update').textContent = 'Mettre à jour les listes';
+  $('update').disabled = false; $('update').textContent = 'Actualiser les listes';
   draw();
 };
+chrome.runtime.sendMessage({ type: 'register' }).catch(() => {});
 draw();

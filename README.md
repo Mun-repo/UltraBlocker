@@ -7,6 +7,8 @@
 2. Chrome : `chrome://extensions` > activer **Mode développeur** > **Charger l'extension non empaquetée** > choisir le dossier.
 3. Désactiver les autres bloqueurs (deux bloqueurs Twitch en même temps se gênent).
 
+4. Dans les **Détails** de l'extension, activer **Autoriser les scripts utilisateur** (anti-détection fiable).
+
 ## Mise à jour automatique (Windows, nécessite git et un dépôt cloné)
 Clic droit sur `outils/installer-maj-auto.ps1` > **Exécuter avec PowerShell**, ou :
 
@@ -21,4 +23,4 @@ Les listes de filtres, elles, se mettent à jour seules au lancement de Chrome e
 
 ## Crédits
 - `content/twitch-vaft.js` : [TwitchAdSolutions](https://github.com/ryanbr/TwitchAdSolutions), licence MIT (voir `content/twitch-vaft.LICENSE`).
-- Listes : EasyList, EasyPrivacy, Liste FR, uBlock filters, Fanboy Annoyance, HaGeZi Pro++.
+- Listes : EasyList, EasyPrivacy, Liste FR, uBlock filters, Fanboy Annoyance, HaGeZi Pro++. Scriptlets : écrits pour ce projet.
