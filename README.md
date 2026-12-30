@@ -21,18 +21,13 @@ C'est fini. Désactiver les autres bloqueurs, puis attendre une à deux minutes 
 
 Les **listes de filtres** se mettent à jour au lancement de Chrome et toutes les 12 h.
 
-L'**extension** ne se met à jour toute seule que si le dossier vient de git (Windows) :
+Pour que l'**extension** se mette aussi à jour toute seule (Windows, sans rien installer) : dans le dossier dézippé, double-cliquer une fois sur **Activer-MAJ-auto.bat**. Si Windows affiche un avertissement, c'est parce que le fichier vient d'Internet.
 
-```powershell
-git clone https://github.com/Mun-repo/UltraBlocker.git $HOME\Documents\UltraBlocker
-powershell -ExecutionPolicy Bypass -File $HOME\Documents\UltraBlocker\outils\installer-maj-auto.ps1
-```
-
-Le script crée une tâche planifiée qui exécute `git pull` à l'ouverture de session et toutes les heures. L'extension se recharge dans les 5 minutes quand le numéro `version` de `manifest.json` change.
+Une tâche planifiée vérifie alors à l'ouverture de session et toutes les heures. L'extension se recharge dans les 5 minutes quand le numéro `version` de `manifest.json` change. Ne pas déplacer le dossier ensuite (sinon, relancer le fichier).
 
 Cette mise à jour automatique installe tout ce qui est publié sur ce dépôt, dans une extension qui a accès à tous les sites visités : ne l'activer que si l'on fait confiance à son auteur.
 
-À la main : `git pull`, puis le bouton ↻ dans `chrome://extensions`. Avec le zip : remplacer le contenu du dossier, puis ↻.
+À la main : remplacer le contenu du dossier par celui du nouveau zip (ou `git pull`), puis ↻ dans `chrome://extensions`.
 
 ## Fonctions
 
