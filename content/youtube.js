@@ -6,6 +6,9 @@
   const start = () => {
     document.documentElement.append(style);
     setInterval(() => {
+      // Une pub passée entre les mailles : on saute directement à sa fin.
+      const ad = document.querySelector('.html5-video-player.ad-showing video');
+      if (ad && isFinite(ad.duration) && ad.currentTime < ad.duration - 0.1) ad.currentTime = ad.duration;
       document.querySelector('.ytp-skip-ad-button, .ytp-ad-skip-button-modern')?.click();
       const warning = document.querySelector('ytd-enforcement-message-view-model');
       if (!warning) return;
