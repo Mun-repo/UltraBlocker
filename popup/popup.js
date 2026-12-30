@@ -10,7 +10,7 @@ async function draw() {
   $('version').textContent = 'v' + chrome.runtime.getManifest().version;
   $('state').textContent = !host ? 'Inactif ici' : on ? 'Protégé' : 'En pause';
   $('host').textContent = host ? host + (on ? '' : ' (scripts YouTube/Twitch actifs)') : '';
-  $('toggle').disabled = !host;
+  $('toggle').disabled = $('pick').disabled = $('unpick').disabled = !host;
   $('toggle').setAttribute('aria-checked', String(!!host && on));
   $('toggle').onclick = async () => { await chrome.runtime.sendMessage({ type: 'toggle', host }); chrome.tabs.reload(tab.id); window.close(); };
 
@@ -23,6 +23,22 @@ async function draw() {
     : stats ? 'Listes du ' + new Date(stats.date).toLocaleString('fr-FR') : 'Téléchargement des listes…';
 }
 
+$('report').onclick = async () => {
+  await navigator.clipboard.writeText(await chrome.runtime.sendMessage({ type: 'report' }));
+  $('report').textContent = 'Copié';
+};
+$('pick').onclick = async () => {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content/picker.js'] });
+  window.close();
+};
+$('unpick').onclick = async () => {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const { picked = {} } = await chrome.storage.local.get('picked');
+  delete picked[new URL(tab.url).hostname];
+  await chrome.storage.local.set({ picked });
+  chrome.tabs.reload(tab.id); window.close();
+};
 $('update').onclick = async () => {
   $('update').disabled = true; $('update').textContent = 'Actualisation…';
   await chrome.runtime.sendMessage({ type: 'update' });

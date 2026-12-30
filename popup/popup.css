@@ -25,3 +25,7 @@ dd { font-variant-numeric:tabular-nums; }
 .action:disabled { opacity:.5; cursor:wait; }
 button:focus-visible { outline:1px solid #fff; outline-offset:3px; }
 footer { padding-top:10px; padding-bottom:14px; color:var(--mute); font-size:11px; text-align:center; }
+nav { display:flex; justify-content:space-between; padding:12px 20px 0; }
+nav button { border:0; background:none; color:var(--mute); font:11.5px inherit; font-family:inherit; cursor:pointer; }
+nav button:hover { color:#fff; }
+nav button:disabled { opacity:.35; cursor:default; }

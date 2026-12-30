@@ -17,6 +17,11 @@ Clic droit sur `outils/installer-maj-auto.ps1` > **Exécuter avec PowerShell**, 
 L'extension se recharge quand le numéro `version` de `manifest.json` change : l'augmenter à chaque mise à jour.
 Les listes de filtres, elles, se mettent à jour seules au lancement de Chrome et toutes les 12 h.
 
+## Outils
+- **Masquer un élément** : cliquer sur ce qui gêne ; Échap annule. **Tout réafficher** efface les choix du site.
+- **Copier le diagnostic** : à envoyer quand quelque chose ne marche pas.
+- Tests du compilateur : `node --test outils/test.mjs`
+
 ## Limites
 - Twitch injecte ses pubs dans le flux : le contournement peut casser ou passer en basse qualité pendant une pub.
 - Chrome (Manifest V3) limite le nombre de règles ; les syntaxes avancées des listes sont ignorées.

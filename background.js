@@ -16,14 +16,30 @@ async function addRules(rules) {
   }
 }
 
+// Télécharge une liste ; en cas d'échec, reprend la dernière copie enregistrée.
+async function fetchList(url) {
+  const key = 'list:' + url;
+  try {
+    const r = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(25000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const text = await r.text();
+    if (url.startsWith('http')) await chrome.storage.local.set({ [key]: text });
+    return { url, text, state: 'ok' };
+  } catch (e) {
+    const old = (await chrome.storage.local.get(key))[key];
+    return { url, text: old || '', state: (old ? 'copie' : 'échec') + ' : ' + e.message };
+  }
+}
+
 async function refresh() {
-  const urls = [...LISTS, chrome.runtime.getURL('lib/mes-regles.txt')];
-  const texts = await Promise.all(urls.map(async url => {
-    const r = await fetch(url, { cache: 'no-cache' });
-    if (!r.ok) throw new Error(url + ' : ' + r.status);
-    return r.text();
-  }));
-  const { rules, cosmetic, advanced, stats } = compile(texts.join('\n'));
+  const lists = await Promise.all([...LISTS, chrome.runtime.getURL('lib/mes-regles.txt')].map(fetchList));
+  await chrome.storage.local.set({ lists: lists.map(({ url, state }) => ({ url, state })) });
+  if (lists.filter(l => l.text).length < lists.length / 2) throw new Error('listes inaccessibles');
+  const { rules: compiled, cosmetic, advanced, stats } = compile(lists.map(l => l.text).join('\n'));
+  // Écarte d'avance les regex que Chrome refuse (trop lourdes) : les découvrir à l'ajout est très lent.
+  const supported = await Promise.all(compiled.map(r => !r.condition.regexFilter || chrome.declarativeNetRequest
+    .isRegexSupported({ regex: r.condition.regexFilter, isCaseSensitive: !!r.condition.isUrlFilterCaseSensitive }).then(x => x.isSupported)));
+  const rules = compiled.filter((r, i) => supported[i]);
   const old = await chrome.declarativeNetRequest.getDynamicRules();
   await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: old.filter(r => r.id < ALLOW_BASE).map(r => r.id) });
   let applied = 0;
@@ -31,6 +47,16 @@ async function refresh() {
   cache = cosmetic; adv = advanced; popupSet = null;
   await chrome.storage.local.set({ cosmetic, advanced, stats: { ...stats, applied, date: Date.now() }, error: null });
   await register();
+}
+
+// Rapport à copier quand quelque chose ne marche pas.
+async function report() {
+  const rules = await chrome.declarativeNetRequest.getDynamicRules();
+  const { stats, error, lists = [], paused = [] } = await chrome.storage.local.get(['stats', 'error', 'lists', 'paused']);
+  const scripts = await chrome.userScripts.getScripts().then(x => String(x.length), e => 'indisponibles (' + e.message + ')');
+  return [`Ultra Blocker ${chrome.runtime.getManifest().version}`, navigator.userAgent, `règles actives : ${rules.length} / calculées : ${stats?.rules}`,
+    `scripts enregistrés : ${scripts}`, `erreur : ${error || 'aucune'}`, `sites en pause : ${paused.length}`,
+    ...lists.map(l => `${l.state} - ${l.url.split('/').pop()}`)].join('\n');
 }
 
 const update = () => busy ||= refresh()
@@ -137,6 +163,7 @@ chrome.webNavigation.onCreatedNavigationTarget.addListener(async ({ sourceTabId,
 let popupSet = null;
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg.type === 'report') { report().then(reply, e => reply(String(e))); return true; }
   let procedural = [];
   (async () => {
     if (msg.type === 'css' && sender.tab) {
@@ -144,7 +171,8 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       const host = new URL(sender.url).hostname;
       const a = await advanced();
       procedural = pick(a?.procedural, parents(host));
-      const css = await cssFor(host);
+      const { picked = {} } = await chrome.storage.local.get('picked');
+      const css = [await cssFor(host), ...(picked[host] || []).map(s => s + '{display:none!important}')].filter(Boolean).join('\n');
       if (css) await chrome.scripting.insertCSS({ target: { tabId: sender.tab.id, frameIds: [sender.frameId] }, css, origin: 'USER' });
     } else if (msg.type === 'toggle') {
       const { paused = [] } = await chrome.storage.local.get('paused');

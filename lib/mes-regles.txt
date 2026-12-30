@@ -13,3 +13,10 @@ $removeparam=gclid
 $removeparam=msclkid
 $removeparam=mc_eid
 $removeparam=igshid
+! Domaines publicitaires qu'une liste réautorise ($badfilter). Bloqués en tant que ressources seulement :
+! les visiter directement reste possible.
+||pixel.facebook.com^$important
+||an.facebook.com^$important
+||ads-api.twitter.com^$important
+||ads.youtube.com^$important
+||ads.tiktok.com^$important

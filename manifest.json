@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ultra Blocker",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "description": "Bloqueur de pubs et de traqueurs \u00e0 usage personnel.",
   "minimum_chrome_version": "121",
   "permissions": [
@@ -72,5 +72,15 @@
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "resources/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
 }
