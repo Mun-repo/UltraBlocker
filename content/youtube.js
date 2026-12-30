@@ -1,22 +1,19 @@
-// Retire les pubs des réponses du lecteur YouTube, et saute celles qui passent quand même.
+// Le retrait des pubs est fait par les règles des listes (scriptlets). Ici : seulement le filet de sécurité.
+// Aucune fonction de la page n'est modifiée, pour rester discret.
 (() => {
-  const KEYS = ['adPlacements', 'adSlots', 'playerAds', 'adBreakHeartbeatParams'];
-  const prune = o => {
-    if (o && typeof o === 'object') for (const t of [o, o.playerResponse]) if (t) for (const k of KEYS) delete t[k];
-    return o;
+  const style = document.createElement('style');
+  style.textContent = 'ytd-enforcement-message-view-model, tp-yt-paper-dialog:has(ytd-enforcement-message-view-model) { display: none !important }';
+  const start = () => {
+    document.documentElement.append(style);
+    setInterval(() => {
+      document.querySelector('.ytp-skip-ad-button, .ytp-ad-skip-button-modern')?.click();
+      const warning = document.querySelector('ytd-enforcement-message-view-model');
+      if (!warning) return;
+      (warning.closest('tp-yt-paper-dialog') || warning).remove();
+      document.querySelectorAll('tp-yt-iron-overlay-backdrop').forEach(e => e.remove());
+      document.documentElement.style.overflow = document.body.style.overflow = '';
+      document.querySelector('video.html5-main-video')?.play().catch(() => {});
+    }, 400);
   };
-  const parse = JSON.parse;
-  JSON.parse = function (...a) { return prune(parse.apply(this, a)); };
-  const json = Response.prototype.json;
-  Response.prototype.json = function () { return json.call(this).then(prune); };
-  let initial;
-  Object.defineProperty(window, 'ytInitialPlayerResponse', { configurable: true, get: () => initial, set: v => { initial = prune(v); } });
-
-  setInterval(() => {
-    const player = document.querySelector('.html5-video-player.ad-showing');
-    if (!player) return;
-    const v = player.querySelector('video');
-    if (v && isFinite(v.duration)) v.currentTime = v.duration;
-    document.querySelector('.ytp-skip-ad-button, .ytp-ad-skip-button-modern')?.click();
-  }, 300);
+  document.documentElement ? start() : addEventListener('DOMContentLoaded', start);
 })();

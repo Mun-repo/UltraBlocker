@@ -38,7 +38,7 @@ Cette mise à jour automatique installe tout ce qui est publié sur ce dépôt, 
 
 - Blocage réseau, y compris de pages entières listées comme indésirables ou dangereuses.
 - Masquage des emplacements publicitaires et scripts anti-détection.
-- Traitement spécifique pour YouTube et Twitch.
+- Traitement spécifique pour YouTube (y compris le retrait de l’avertissement anti-bloqueur) et Twitch.
 - Fermeture des onglets pop-up publicitaires.
 - Suppression de paramètres de pistage dans les liens.
 - Compteur des requêtes bloquées sur l'icône.

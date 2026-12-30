@@ -29,3 +29,7 @@ test('scriptlets et cosmétiques', () => {
   assert.deepEqual(o.cosmetic.generic, ['.ad']);
 });
 test('pop-ups', () => assert.deepEqual(compile('||a.com^$popup').advanced.popups, ['a.com']));
+test('scripts trusted : YouTube seulement', () => {
+  const o = compile('www.youtube.com##+js(trusted-rpfr, a, b)\nevil.com##+js(trusted-rpfr, a, b)');
+  assert.deepEqual(Object.keys(o.advanced.scriptlets), ['www.youtube.com']);
+});
